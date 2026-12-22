@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "market-regime-dashboard"
+version = "1.0.0"
+description = "Live OHLC dashboard with a 3-state Markov volatility-regime model"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0,<3",
+    "matplotlib>=3.8,<4",
+    "websockets>=12,<18",
+]
+
+[project.optional-dependencies]
+# Interactive Brokers TWS/Gateway source. Installed separately because the
+# package name on PyPI is unofficial; IB's official Python client also works.
+ibkr = ["ibapi>=9.81,<10"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+market-regime-dashboard = "market_regime_dashboard.app:main"
+
+[tool.setuptools]
+py-modules = ["app", "model", "ib_client", "alpaca_client"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
