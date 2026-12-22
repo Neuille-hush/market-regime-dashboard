@@ -223,4 +223,4 @@ market-regime-dashboard
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Apache2.0 — see [LICENSE](LICENSE).
